@@ -66,7 +66,7 @@ export default function Navbar() {
               className="group font-display text-lg font-bold tracking-[-0.03em] text-ink"
               aria-label="Devendra Pratap Singh, back to top"
             >
-              Devendra<span className="text-accent transition-transform duration-300 group-hover:scale-125">.</span>
+              Devendra<span className="gradient-text-warm transition-transform duration-300 group-hover:scale-125">.</span>
             </button>
 
             <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
@@ -85,7 +85,7 @@ export default function Navbar() {
                     {isActive && (
                       <motion.span
                         layoutId="nav-active"
-                        className="absolute inset-0 rounded-full bg-paper-soft"
+                        className="absolute inset-0 rounded-full bg-gradient-to-r from-accent-soft via-[#FBD5EC] to-[#FFE7C2]"
                         transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                       />
                     )}
@@ -99,7 +99,7 @@ export default function Navbar() {
               <a
                 href={profile.resume}
                 download
-                className="hidden items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-accent sm:inline-flex"
+                className="gradient-bg hidden items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium text-white shadow-[0_12px_30px_-16px_rgba(46,75,255,0.8)] sm:inline-flex"
               >
                 Resume
                 <Download className="h-3.5 w-3.5" />
@@ -132,7 +132,7 @@ export default function Navbar() {
           >
             <div className="wrap flex items-center justify-between py-6">
               <span className="font-display text-lg font-bold tracking-[-0.03em]">
-                Devendra<span className="text-accent">.</span>
+                Devendra<span className="gradient-text-warm">.</span>
               </span>
               <button
                 type="button"

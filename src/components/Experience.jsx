@@ -4,6 +4,7 @@ import { BriefcaseBusiness, MapPin } from 'lucide-react'
 import { experience } from '../data/profile'
 import Reveal from './ui/Reveal'
 import SectionHeading from './ui/SectionHeading'
+import Aurora from './ui/Aurora'
 
 export default function Experience() {
   const ref = useRef(null)
@@ -12,7 +13,8 @@ export default function Experience() {
   const opacity = useTransform(scrollYProgress, [0, 0.05], [0, 1])
 
   return (
-    <section id="experience" className="relative border-y border-line bg-paper-soft/60 py-24 lg:py-32">
+    <section id="experience" className="relative overflow-hidden border-y border-line bg-paper-soft/60 py-24 lg:py-32">
+      <Aurora className="-z-10 opacity-60" />
       <div className="wrap">
         <SectionHeading
           label="Experience"
@@ -24,7 +26,7 @@ export default function Experience() {
           <div className="absolute bottom-2 left-[7px] top-2 w-px bg-line" aria-hidden="true" />
           <motion.div
             style={{ scaleY, opacity }}
-            className="absolute bottom-2 left-[7px] top-2 w-px origin-top bg-accent"
+            className="gradient-bg absolute bottom-2 left-[7px] top-2 w-[3px] origin-top rounded-full"
             aria-hidden="true"
           />
 
@@ -35,13 +37,13 @@ export default function Experience() {
                   <span
                     className={`absolute -left-8 top-7 grid h-3.5 w-3.5 place-items-center rounded-full border-2 sm:-left-10 ${
                       job.current
-                        ? 'border-accent bg-accent shadow-[0_0_0_5px_rgba(46,75,255,0.14)]'
+                        ? 'gradient-bg border-transparent shadow-[0_0_0_6px_rgba(124,92,255,0.2)]'
                         : 'border-line bg-paper'
                     }`}
                     aria-hidden="true"
                   />
                   <div
-                    className={`rounded-[1.75rem] border p-6 sm:p-8 transition-shadow sm:hover:shadow-card ${
+                    className={`gradient-border rounded-[1.75rem] border p-6 transition-all duration-300 sm:p-8 sm:hover:-translate-y-1 sm:hover:shadow-card ${
                       job.current
                         ? 'border-ink/15 bg-cream shadow-card'
                         : 'border-line bg-cream/70'
@@ -54,8 +56,8 @@ export default function Experience() {
                             {job.role}
                           </h3>
                           {job.current && (
-                            <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-2.5 py-1 text-[0.7rem] font-semibold text-white">
-                              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" aria-hidden="true" />
+                            <span className="gradient-bg inline-flex animate-pulse-glow items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.7rem] font-semibold text-white shadow-[0_8px_20px_-10px_rgba(244,85,168,0.8)]">
+                              <span className="h-1.5 w-1.5 animate-ping rounded-full bg-white" aria-hidden="true" />
                               Present
                             </span>
                           )}
@@ -93,7 +95,7 @@ export default function Experience() {
                       {job.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-full border border-line bg-paper px-3 py-1 text-xs font-medium text-muted"
+                          className="rounded-full border border-line bg-paper px-3 py-1 text-xs font-medium text-muted transition-colors hover:border-violet/50 hover:bg-violet/10 hover:text-violet"
                         >
                           {tag}
                         </span>

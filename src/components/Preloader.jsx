@@ -38,15 +38,15 @@ export default function Preloader() {
     >
       <div className="flex items-center justify-between text-sm text-paper/60">
         <span className="font-display text-lg font-semibold tracking-tight text-paper">
-          Devendra<span className="text-accent">.</span>
+          Devendra<span className="gradient-text-warm">.</span>
         </span>
         <span>Portfolio 2026</span>
       </div>
       <div className="flex items-end justify-between gap-6">
         <p className="font-display text-[clamp(2.6rem,8vw,7rem)] font-bold leading-[0.9] tracking-[-0.04em]">
-          AI/ML
+          <span className="gradient-text-dark">AI/ML</span>
           <br />
-          Engineer
+          <span className="gradient-text-dark">Engineer</span>
         </p>
         <span className="font-display text-[clamp(2rem,5vw,4rem)] font-medium tabular-nums text-paper/80">
           {count}
@@ -54,7 +54,7 @@ export default function Preloader() {
       </div>
       <div className="h-px w-full overflow-hidden bg-paper/15">
         <div
-          className="h-full bg-accent transition-[width] duration-100 ease-linear"
+          className="gradient-bg h-full transition-[width] duration-100 ease-linear"
           style={{ width: `${count}%` }}
         />
       </div>

@@ -5,6 +5,7 @@ import { GithubIcon } from './ui/SocialIcons'
 import Reveal from './ui/Reveal'
 import SectionHeading from './ui/SectionHeading'
 import ProjectVisual from './visuals/ProjectVisual'
+import Aurora from './ui/Aurora'
 
 export default function Projects() {
   const handleMove = (e) => {
@@ -14,7 +15,8 @@ export default function Projects() {
   }
 
   return (
-    <section id="projects" className="relative py-24 lg:py-32">
+    <section id="projects" className="relative overflow-hidden py-24 lg:py-32">
+      <Aurora className="-z-10 opacity-60" />
       <div className="wrap">
         <SectionHeading
           label="Featured Projects"
@@ -29,10 +31,14 @@ export default function Projects() {
                 onMouseMove={handleMove}
                 whileHover={{ y: -6 }}
                 transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-                className="card-spotlight group flex h-full flex-col overflow-hidden rounded-[2rem] border border-line bg-cream shadow-card"
+                className="card-spotlight gradient-border group flex h-full flex-col overflow-hidden rounded-[2rem] border border-line bg-cream shadow-card"
                 data-cursor="hover"
               >
                 <div className={`relative h-[268px] overflow-hidden bg-gradient-to-br ${project.accent}`}>
+                  <div
+                    className="animate-pulse-glow absolute -left-10 -top-10 h-52 w-52 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.35),transparent_65%)] blur-2xl"
+                    aria-hidden="true"
+                  />
                   <div
                     className="absolute inset-0 opacity-40 [background-image:linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:34px_34px]"
                     aria-hidden="true"
@@ -79,7 +85,7 @@ export default function Projects() {
                     {project.stack.map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-full border border-line bg-paper px-3 py-1 text-xs font-medium text-muted"
+                        className="rounded-full border border-line bg-paper px-3 py-1 text-xs font-medium text-muted transition-colors hover:border-fuchsia/40 hover:bg-fuchsia/10 hover:text-fuchsia"
                       >
                         {tech}
                       </span>

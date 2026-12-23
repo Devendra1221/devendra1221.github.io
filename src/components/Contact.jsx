@@ -5,6 +5,7 @@ import { GithubIcon, LinkedinIcon } from './ui/SocialIcons'
 import { profile } from '../data/profile'
 import Reveal from './ui/Reveal'
 import SectionHeading from './ui/SectionHeading'
+import Aurora from './ui/Aurora'
 
 const initialForm = { name: '', email: '', message: '' }
 const endpoint = import.meta.env.VITE_CONTACT_ENDPOINT
@@ -78,8 +79,7 @@ export default function Contact() {
   return (
     <section id="contact" className="relative overflow-hidden bg-ink py-24 text-paper lg:py-32">
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="absolute -right-32 top-0 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(46,75,255,0.28),transparent_65%)] blur-2xl" />
-        <div className="absolute -left-40 bottom-0 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(46,75,255,0.14),transparent_65%)] blur-2xl" />
+        <Aurora variant="dark" />
         <div
           className="absolute inset-0 opacity-30 [background-image:linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] [background-size:40px_40px] [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]"
         />
@@ -99,7 +99,7 @@ export default function Contact() {
               <div className="grid gap-3">
                 <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur">
                   <div className="flex min-w-0 items-center gap-3.5">
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent text-white">
+                    <span className="gradient-bg grid h-11 w-11 shrink-0 place-items-center rounded-xl text-white">
                       <Mail className="h-5 w-5" />
                     </span>
                     <div className="min-w-0">
@@ -128,8 +128,8 @@ export default function Contact() {
                     href={`tel:${profile.phoneHref}`}
                     className="flex items-center gap-3.5 rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur transition-colors hover:border-white/25"
                   >
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/5">
-                      <Phone className="h-5 w-5 text-accent" />
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/10 bg-gradient-to-br from-accent/30 to-fuchsia/20">
+                      <Phone className="h-5 w-5 text-paper" />
                     </span>
                     <div>
                       <p className="text-xs text-paper/50">Phone</p>
@@ -137,8 +137,8 @@ export default function Contact() {
                     </div>
                   </a>
                   <div className="flex items-center gap-3.5 rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur">
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/5">
-                      <MapPin className="h-5 w-5 text-accent" />
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/10 bg-gradient-to-br from-amber/30 to-violet/20">
+                      <MapPin className="h-5 w-5 text-paper" />
                     </span>
                     <div>
                       <p className="text-xs text-paper/50">Location</p>
@@ -198,7 +198,7 @@ export default function Contact() {
                     className="flex min-h-[420px] flex-col items-center justify-center text-center"
                     role="status"
                   >
-                    <span className="grid h-16 w-16 place-items-center rounded-full bg-accent text-white">
+                    <span className="gradient-bg grid h-16 w-16 place-items-center rounded-full text-white shadow-[0_18px_40px_-18px_rgba(46,75,255,0.8)]">
                       <Check className="h-7 w-7" />
                     </span>
                     <h3 className="mt-6 font-display text-2xl font-bold tracking-[-0.03em]">
@@ -330,7 +330,7 @@ export default function Contact() {
                       <button
                         type="submit"
                         disabled={status === 'sending'}
-                        className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-accent-deep disabled:cursor-not-allowed disabled:opacity-70"
+                        className="gradient-bg shine relative inline-flex items-center gap-2 overflow-hidden rounded-full px-6 py-3.5 text-sm font-semibold text-white shadow-[0_18px_40px_-18px_rgba(244,85,168,0.8)] transition-transform hover:scale-[1.03] disabled:cursor-not-allowed disabled:opacity-70"
                       >
                         {status === 'sending' ? (
                           <>

@@ -12,14 +12,14 @@ export default function SectionHeading({ label, title, description, align = 'lef
               : 'border-line bg-cream text-muted'
           }`}
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+          <span className={`h-1.5 w-1.5 rounded-full ${light ? 'bg-amber' : 'gradient-bg'}`} aria-hidden="true" />
           {label}
         </span>
       </Reveal>
       <Reveal delay={0.08}>
         <h2
           className={`mt-5 font-display text-[clamp(2.2rem,4.6vw,4rem)] font-bold leading-[1.02] tracking-[-0.04em] ${
-            light ? 'text-paper' : 'text-ink'
+            light ? 'gradient-text-dark' : 'gradient-text-warm'
           }`}
         >
           {title}

@@ -16,6 +16,11 @@
   --color-accent-soft: #E3E7FF;
   --color-accent-deep: #1B32C9;
   --color-mint: #BDF5D6;
+  --color-violet: #7C5CFF;
+  --color-fuchsia: #F455A8;
+  --color-amber: #FFB347;
+  --color-cyan: #27D0F5;
+  --color-emerald: #24D49A;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --shadow-soft: 0 30px 80px -40px rgba(10, 14, 24, 0.35);
@@ -25,6 +30,13 @@
   --animate-marquee-reverse: marquee-reverse 36s linear infinite;
   --animate-spin-slow: spin 22s linear infinite;
   --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-drift: drift 18s ease-in-out infinite;
+  --animate-drift-reverse: drift-reverse 22s ease-in-out infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite;
+  --animate-gradient-x: gradient-x 9s ease infinite;
+  --animate-shimmer: shimmer 2.8s linear infinite;
+  --animate-pulse-glow: pulse-glow 3.4s ease-in-out infinite;
 }
 
 @keyframes marquee {
@@ -39,6 +51,106 @@
   0% { box-shadow: 0 0 0 0 rgba(46, 75, 255, 0.45); }
   70% { box-shadow: 0 0 0 8px rgba(46, 75, 255, 0); }
   100% { box-shadow: 0 0 0 0 rgba(46, 75, 255, 0); }
+}
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(7%, -5%, 0) scale(1.12); }
+  66% { transform: translate3d(-6%, 6%, 0) scale(0.94); }
+}
+@keyframes drift-reverse {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(-8%, 5%, 0) scale(0.92); }
+  66% { transform: translate3d(6%, -6%, 0) scale(1.1); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes gradient-x {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes shimmer {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(220%); }
+}
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+.gradient-text {
+  background-image: linear-gradient(100deg, #2E4BFF 0%, #7C5CFF 28%, #F455A8 55%, #FFB347 78%, #2E4BFF 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-x 9s ease infinite;
+}
+.gradient-text-dark {
+  background-image: linear-gradient(100deg, #A5B4FC 0%, #C4B5FD 30%, #F9A8D4 60%, #FCD34D 85%, #A5B4FC 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-x 9s ease infinite;
+}
+
+.gradient-text-warm {
+  background-image: linear-gradient(100deg, #2E4BFF 0%, #7C5CFF 35%, #F455A8 70%, #FFB347 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradient-bg {
+  background-image: linear-gradient(110deg, #2E4BFF 0%, #7C5CFF 32%, #F455A8 62%, #FFB347 100%);
+  background-size: 200% 100%;
+  animation: gradient-x 8s ease infinite;
+}
+
+.gradient-border {
+  position: relative;
+  isolation: isolate;
+}
+.gradient-border::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(120deg, #2E4BFF, #7C5CFF, #F455A8, #FFB347, #27D0F5);
+  background-size: 260% 260%;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  animation: gradient-x 6s ease infinite;
+}
+.gradient-border:hover::after { opacity: 1; }
+
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.shine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 45%;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transform: translateX(-120%);
+  animation: shimmer 3.2s ease-in-out infinite;
 }
 
 html {
@@ -117,7 +229,7 @@ html.lenis, html.lenis body { height: auto; }
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgba(46, 75, 255, 0.13), transparent 45%);
+  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgba(124, 92, 255, 0.16), rgba(244, 85, 168, 0.08) 30%, transparent 55%);
   opacity: 0;
   transition: opacity 0.35s ease;
   pointer-events: none;

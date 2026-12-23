@@ -159,7 +159,7 @@ export const projects = [
       'An AI/ML forecasting project that predicts flight cancellations with XGBoost, turning historical flight data into an early signal for disruption.',
     stack: ['Python', 'XGBoost', 'Machine Learning', 'Forecasting'],
     links: [],
-    accent: 'from-[#0D1528] via-[#122044] to-[#0A0E18]',
+    accent: 'from-[#1B2364] via-[#2E4BFF] to-[#6D3FD8]',
   },
   {
     title: 'Flight Disruption MCP',
@@ -169,7 +169,7 @@ export const projects = [
       'An MCP server for flight disruption workflows, built with FastMCP and Python — connecting AI agents to tools with short-term memory across a conversation.',
     stack: ['FastMCP', 'Python', 'AI Agents', 'Short-term Memory'],
     links: [],
-    accent: 'from-[#0B1B18] via-[#0F2C26] to-[#0A0E18]',
+    accent: 'from-[#0E3A46] via-[#0E7490] to-[#4C1D95]',
   },
   {
     title: 'Flight Verification Hub',
@@ -179,7 +179,7 @@ export const projects = [
       'A React Native mobile app for flight verification — a clean, focused interface for checking flight details on the go.',
     stack: ['React Native', 'JavaScript', 'Mobile UI'],
     links: [],
-    accent: 'from-[#141428] via-[#1E1C44] to-[#0A0E18]',
+    accent: 'from-[#59202F] via-[#B8325E] to-[#F455A8]',
   },
   {
     title: 'AI Agent & RAG Applications',
@@ -189,7 +189,7 @@ export const projects = [
       'Retrieval-augmented AI agent applications built with LLMs, LangChain, LangGraph and FastAPI, combining document retrieval with multi-step agent reasoning.',
     stack: ['LLMs', 'LangChain', 'LangGraph', 'FastAPI', 'RAG'],
     links: [],
-    accent: 'from-[#1B1224] via-[#2A1940] to-[#0A0E18]',
+    accent: 'from-[#3A1C6E] via-[#7C5CFF] to-[#F455A8]',
   },
 ]
 

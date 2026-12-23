@@ -5,6 +5,7 @@ import { GithubIcon, LinkedinIcon } from './ui/SocialIcons'
 import { profile } from '../data/profile'
 import { scrollToId } from '../hooks/useLenis'
 import MagneticButton from './ui/MagneticButton'
+import Aurora from './ui/Aurora'
 
 const ease = [0.16, 1, 0.3, 1]
 
@@ -26,10 +27,9 @@ export default function Hero() {
   return (
     <section ref={ref} id="top" className="relative overflow-hidden pb-16 pt-32 sm:pt-36 lg:pb-20 lg:pt-40">
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-        <div className="absolute -right-40 top-0 h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle,rgba(46,75,255,0.18),transparent_65%)] blur-2xl" />
-        <div className="absolute -left-52 bottom-10 h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle,rgba(46,75,255,0.09),transparent_65%)] blur-2xl" />
+        <Aurora />
         <div className="dotted-grid absolute left-0 top-24 h-[380px] w-full opacity-50 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
-        <span className="absolute -right-6 top-24 hidden select-none font-display text-[19vw] font-bold leading-none tracking-[-0.06em] text-stroke-ink opacity-60 xl:block">
+        <span className="gradient-text absolute -right-6 top-24 hidden select-none font-display text-[19vw] font-bold leading-none tracking-[-0.06em] opacity-25 xl:block">
           AI/ML
         </span>
       </div>
@@ -43,7 +43,7 @@ export default function Hero() {
             animate="show"
           >
             <motion.div variants={fadeUp}>
-              <span className="inline-flex items-center gap-2.5 rounded-full border border-line bg-cream/80 py-2 pl-3 pr-4 text-sm font-medium text-ink backdrop-blur">
+              <span className="inline-flex items-center gap-2.5 rounded-full border border-line bg-cream/80 py-2 pl-3 pr-4 text-sm font-medium text-ink shadow-[0_10px_30px_-22px_rgba(124,92,255,0.7)] backdrop-blur">
                 <span className="relative flex h-2 w-2" aria-hidden="true">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
@@ -53,7 +53,7 @@ export default function Hero() {
             </motion.div>
 
             <h1 className="mt-7 font-display text-[clamp(3.4rem,7.6vw,7rem)] font-extrabold leading-[0.88] tracking-[-0.055em] text-ink">
-              <span className="block overflow-hidden pb-1">
+              <span className="block overflow-hidden pb-4 -mb-2">
                 <motion.span
                   className="block"
                   initial={reduce ? false : { y: '110%' }}
@@ -63,14 +63,14 @@ export default function Hero() {
                   Devendra
                 </motion.span>
               </span>
-              <span className="block overflow-hidden pb-2">
+              <span className="block overflow-hidden pb-4 -mb-2">
                 <motion.span
                   className="block"
                   initial={reduce ? false : { y: '110%' }}
                   animate={{ y: 0 }}
                   transition={{ duration: 1, ease, delay: 0.36 }}
                 >
-                  Pratap Singh
+                  <span className="gradient-text">Pratap Singh</span>
                 </motion.span>
               </span>
             </h1>
@@ -92,7 +92,7 @@ export default function Hero() {
                 as="button"
                 type="button"
                 onClick={() => scrollToId('projects')}
-                className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-[0.95rem] font-medium text-paper transition-colors hover:bg-accent"
+                className="gradient-bg shine group relative inline-flex items-center gap-2 overflow-hidden rounded-full px-6 py-3.5 text-[0.95rem] font-semibold text-white shadow-[0_18px_40px_-18px_rgba(46,75,255,0.7)] transition-transform hover:scale-[1.03]"
               >
                 Explore my work
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -138,7 +138,8 @@ export default function Hero() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 1.1, ease, delay: 0.35 }}
             >
-              <div className="absolute -inset-3 -z-10 rotate-3 rounded-[2.75rem] border border-line bg-accent-soft/60" aria-hidden="true" />
+              <div className="gradient-bg absolute -inset-3 -z-10 rotate-3 rounded-[2.75rem] opacity-80 blur-[1px]" aria-hidden="true" />
+              <div className="absolute -inset-1 -z-10 rotate-1 rounded-[2.5rem] bg-paper" aria-hidden="true" />
               <div className="relative overflow-hidden rounded-[2.35rem] border border-line bg-paper-soft shadow-soft">
                 <motion.div style={{ y: reduce ? 0 : imageY }} className="relative">
                   <img
@@ -175,6 +176,27 @@ export default function Hero() {
                 </div>
               </div>
 
+              <motion.span
+                className="animate-float absolute -right-4 top-24 hidden items-center gap-1.5 rounded-full border border-line bg-cream/95 px-3.5 py-2 text-xs font-semibold text-ink shadow-card sm:inline-flex"
+                initial={reduce ? false : { opacity: 0, x: 16 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.7, ease, delay: 1 }}
+                aria-hidden="true"
+              >
+                <span className="h-2 w-2 rounded-full bg-fuchsia" />
+                LLMs &amp; RAG
+              </motion.span>
+              <motion.span
+                className="animate-float-slow absolute -left-5 top-1/2 hidden items-center gap-1.5 rounded-full border border-line bg-cream/95 px-3.5 py-2 text-xs font-semibold text-ink shadow-card md:inline-flex"
+                initial={reduce ? false : { opacity: 0, x: -16 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.7, ease, delay: 1.15 }}
+                aria-hidden="true"
+              >
+                <span className="h-2 w-2 rounded-full bg-amber" />
+                FastAPI
+              </motion.span>
+
               <motion.div
                 className="absolute -left-6 bottom-28 hidden sm:block"
                 initial={reduce ? false : { opacity: 0, scale: 0.7 }}
@@ -182,7 +204,7 @@ export default function Hero() {
                 transition={{ duration: 0.7, ease, delay: 0.9 }}
                 aria-hidden="true"
               >
-                <div className="relative grid h-28 w-28 place-items-center rounded-full bg-ink text-paper shadow-card">
+                <div className="gradient-bg relative grid h-28 w-28 place-items-center rounded-full text-white shadow-card">
                   <svg viewBox="0 0 120 120" className="absolute inset-0 h-full w-full animate-spin-slow">
                     <defs>
                       <path id="badge-circle" d="M 60,60 m -44,0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
@@ -193,7 +215,7 @@ export default function Hero() {
                       </textPath>
                     </text>
                   </svg>
-                  <ArrowUpRight className="h-6 w-6 text-accent" />
+                  <ArrowUpRight className="h-6 w-6 text-white" />
                 </div>
               </motion.div>
             </motion.div>

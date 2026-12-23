@@ -12,6 +12,7 @@ import {
 import { skillGroups } from '../data/profile'
 import Reveal from './ui/Reveal'
 import SectionHeading from './ui/SectionHeading'
+import Aurora from './ui/Aurora'
 
 const icons = {
   brain: Brain,
@@ -38,7 +39,8 @@ export default function Skills() {
   }
 
   return (
-    <section id="skills" className="relative py-24 lg:py-32">
+    <section id="skills" className="relative overflow-hidden py-24 lg:py-32">
+      <Aurora className="-z-10 opacity-60" />
       <div className="wrap">
         <SectionHeading
           label="Skills"
@@ -67,18 +69,18 @@ export default function Skills() {
                     tabIndex={isActive ? 0 : -1}
                     onClick={() => setActiveId(group.id)}
                     onKeyDown={(e) => onTabKeyDown(e, index)}
-                    className={`relative flex shrink-0 items-center gap-3 rounded-2xl px-4 py-3.5 text-left text-[0.95rem] font-medium transition-colors lg:w-full ${
+                    className={`group relative flex shrink-0 items-center gap-3 rounded-2xl px-4 py-3.5 text-left text-[0.95rem] font-medium transition-colors lg:w-full ${
                       isActive ? 'text-paper' : 'text-muted hover:text-ink'
                     }`}
                   >
                     {isActive && (
                       <motion.span
                         layoutId="skill-tab-bg"
-                        className="absolute inset-0 rounded-2xl bg-ink"
+                        className="gradient-bg absolute inset-0 rounded-2xl shadow-[0_14px_30px_-16px_rgba(46,75,255,0.8)]"
                         transition={{ type: 'spring', stiffness: 350, damping: 32 }}
                       />
                     )}
-                    <Icon className={`relative z-10 h-4.5 w-4.5 ${isActive ? 'text-accent' : ''}`} />
+                    <Icon className={`relative z-10 h-4.5 w-4.5 transition-transform duration-300 ${isActive ? 'text-white' : 'group-hover:scale-110'}`} />
                     <span className="relative z-10 whitespace-nowrap">{group.label}</span>
                     <span
                       className={`relative z-10 ml-auto hidden text-xs lg:inline ${
@@ -106,12 +108,16 @@ export default function Skills() {
                   className="card-spotlight relative min-h-[340px] overflow-hidden rounded-[2rem] border border-line bg-cream p-7 shadow-card sm:p-9"
                 >
                   <div
-                    className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-accent-soft blur-2xl"
+                    className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 animate-drift rounded-full bg-[radial-gradient(circle,rgba(124,92,255,0.28),rgba(244,85,168,0.16)_55%,transparent_75%)] blur-2xl"
+                    aria-hidden="true"
+                  />
+                  <div
+                    className="pointer-events-none absolute -bottom-20 -left-14 h-56 w-56 animate-drift-reverse rounded-full bg-[radial-gradient(circle,rgba(255,179,71,0.22),rgba(39,208,245,0.12)_55%,transparent_75%)] blur-2xl"
                     aria-hidden="true"
                   />
                   <div className="flex items-center gap-4">
-                    <span className="grid h-12 w-12 place-items-center rounded-2xl bg-ink text-paper">
-                      <ActiveIcon className="h-5.5 w-5.5" />
+                    <span className="gradient-bg grid h-12 w-12 place-items-center rounded-2xl text-white shadow-[0_14px_30px_-16px_rgba(46,75,255,0.8)]">
+                      <ActiveIcon className={`h-5.5 w-5.5 ${active.icon === 'brain' ? 'rotate-6' : ''}`} />
                     </span>
                     <div>
                       <h3 className="font-display text-2xl font-bold tracking-[-0.03em] text-ink">
@@ -138,9 +144,10 @@ export default function Skills() {
                           duration: 0.4,
                           ease: [0.16, 1, 0.3, 1],
                         }}
-                        className="group inline-flex items-center gap-2 rounded-full border border-line bg-paper px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper"
+                        whileHover={{ scale: 1.06, y: -2 }}
+                        className="group inline-flex items-center gap-2 rounded-full border border-line bg-paper px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-transparent hover:bg-gradient-to-r hover:from-accent hover:via-violet hover:to-fuchsia hover:text-white"
                       >
-                        <span className="h-1.5 w-1.5 rounded-full bg-accent transition-colors group-hover:bg-paper" aria-hidden="true" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-accent transition-colors group-hover:bg-white" aria-hidden="true" />
                         {skill}
                       </motion.span>
                     ))}

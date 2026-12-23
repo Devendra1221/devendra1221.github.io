@@ -5,6 +5,7 @@ import { aboutHighlights, profile, stats } from '../data/profile'
 import { scrollToId } from '../hooks/useLenis'
 import Reveal from './ui/Reveal'
 import SectionHeading from './ui/SectionHeading'
+import Aurora from './ui/Aurora'
 
 const icons = { brain: Brain, server: Server, layout: LayoutTemplate }
 
@@ -34,7 +35,7 @@ function CountUp({ value, suffix }) {
   }, [inView, value])
 
   return (
-    <span ref={ref} className="font-display text-[clamp(2.3rem,3.4vw,3.2rem)] font-bold leading-none tracking-[-0.04em] text-ink">
+    <span ref={ref} className="gradient-text-warm font-display text-[clamp(2.3rem,3.4vw,3.2rem)] font-bold leading-none tracking-[-0.04em]">
       {display}
       {suffix}
     </span>
@@ -43,7 +44,8 @@ function CountUp({ value, suffix }) {
 
 export default function About() {
   return (
-    <section id="about" className="relative py-24 lg:py-32">
+    <section id="about" className="relative overflow-hidden py-24 lg:py-32">
+      <Aurora className="-z-10 opacity-70" />
       <div className="wrap">
         <SectionHeading
           label="About"
@@ -58,7 +60,8 @@ export default function About() {
         <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:gap-12">
           <Reveal className="lg:col-span-5">
             <div className="relative mx-auto max-w-[420px] lg:mx-0">
-              <div className="rounded-[2rem] border border-line bg-cream p-3 shadow-card">
+              <div className="gradient-bg absolute -inset-1.5 -z-10 rounded-[2.25rem] opacity-70 blur-[2px]" aria-hidden="true" />
+              <div className="relative rounded-[2rem] border border-line bg-cream p-3 shadow-card">
                 <img
                   src={profile.photoAbout}
                   alt="Devendra Pratap Singh in a white shirt"
@@ -74,12 +77,12 @@ export default function About() {
                     </p>
                     <p className="text-sm text-muted">AI/ML Engineer, Gurugram</p>
                   </div>
-                  <span className="grid h-10 w-10 place-items-center rounded-full bg-accent text-white">
+                  <span className="gradient-bg grid h-10 w-10 place-items-center rounded-full text-white">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </div>
               </div>
-              <div className="absolute -right-4 -top-4 hidden rounded-2xl border border-line bg-paper px-4 py-3 shadow-card sm:block">
+              <div className="animate-float absolute -right-4 -top-4 hidden rounded-2xl border border-line bg-paper px-4 py-3 shadow-card sm:block">
                 <p className="text-xs text-muted">Currently at</p>
                 <p className="font-display text-base font-semibold text-ink">{profile.currentCompany}</p>
               </div>
@@ -110,16 +113,24 @@ export default function About() {
             <div className="mt-9 grid gap-4 sm:grid-cols-3">
               {aboutHighlights.map((item, i) => {
                 const Icon = icons[item.icon]
+                const tints = [
+                  'from-accent/15 to-violet/10 text-accent',
+                  'from-violet/15 to-fuchsia/10 text-violet',
+                  'from-amber/20 to-cyan/10 text-amber',
+                ]
+                const bars = ['bg-accent', 'bg-violet', 'bg-amber']
                 return (
                   <Reveal key={item.title} delay={0.1 + i * 0.08}>
-                    <div className="h-full rounded-2xl border border-line bg-cream p-5">
-                      <span className="grid h-10 w-10 place-items-center rounded-xl bg-accent-soft text-accent">
+                    <div className="gradient-border group relative h-full overflow-hidden rounded-2xl border border-line bg-cream p-5 transition-transform duration-300 hover:-translate-y-1">
+                      <span className="absolute inset-x-0 top-0 h-1 w-full bg-gradient-to-r from-accent via-violet to-fuchsia opacity-70" aria-hidden="true" />
+                      <span className={`grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br ${tints[i % tints.length]} transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6`}>
                         <Icon className="h-4.5 w-4.5" />
                       </span>
                       <h3 className="mt-4 font-display text-base font-semibold tracking-[-0.01em] text-ink">
                         {item.title}
                       </h3>
                       <p className="mt-2 text-sm leading-relaxed text-muted">{item.text}</p>
+                      <span className={`absolute bottom-0 left-5 right-5 h-0.5 rounded-full ${bars[i % bars.length]} opacity-0 transition-opacity duration-300 group-hover:opacity-60`} aria-hidden="true" />
                     </div>
                   </Reveal>
                 )
@@ -131,7 +142,7 @@ export default function About() {
                 <button
                   type="button"
                   onClick={() => scrollToId('contact')}
-                  className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper transition-colors hover:bg-accent"
+                  className="gradient-bg inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium text-white transition-transform hover:scale-[1.03]"
                 >
                   Let's talk
                   <ArrowUpRight className="h-4 w-4" />

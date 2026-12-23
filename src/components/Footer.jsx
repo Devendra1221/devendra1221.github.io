@@ -15,6 +15,11 @@ const links = [
 export default function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-white/10 bg-ink pb-8 pt-14 text-paper">
+      <div className="gradient-bg absolute inset-x-0 top-0 h-[3px]" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <span className="orb -left-20 bottom-0 h-[320px] w-[320px] animate-drift bg-[radial-gradient(circle,rgba(124,92,255,0.22),transparent_65%)]" />
+        <span className="orb -right-20 bottom-10 h-[300px] w-[300px] animate-drift-reverse bg-[radial-gradient(circle,rgba(244,85,168,0.18),transparent_65%)]" />
+      </div>
       <div className="wrap">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
           <div>
@@ -23,7 +28,7 @@ export default function Footer() {
               onClick={() => scrollToId('top')}
               className="font-display text-xl font-bold tracking-[-0.03em]"
             >
-              Devendra<span className="text-accent">.</span>
+              Devendra<span className="gradient-text-dark">.</span>
             </button>
             <p className="mt-3 max-w-[34ch] text-sm leading-relaxed text-paper/55">
               AI/ML Engineer building machine learning, LLM and RAG products from Gurugram, India.
@@ -72,7 +77,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-14 select-none overflow-hidden" aria-hidden="true">
-          <p className="whitespace-nowrap text-center font-display text-[clamp(2.2rem,9.6vw,8.4rem)] font-bold leading-[0.9] tracking-[-0.055em] text-stroke-paper">
+          <p className="gradient-text-dark whitespace-nowrap text-center font-display text-[clamp(2.2rem,9.6vw,8.4rem)] font-bold leading-[0.9] tracking-[-0.055em] opacity-60">
             Devendra Pratap Singh
           </p>
         </div>
